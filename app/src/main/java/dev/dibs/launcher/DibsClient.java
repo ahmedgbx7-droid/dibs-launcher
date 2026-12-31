@@ -56,7 +56,10 @@ final class DibsClient {
             if (content != null)
                 for (int i = 0; i < content.length(); i++)
                     text.append(content.getJSONObject(i).optString("text", ""));
-            return text.length() > 0 ? text.toString() : "OK";
+            String result = text.length() > 0 ? text.toString() : "OK";
+            int trailer = result.indexOf("[dibs]");
+            if (trailer >= 0) result = result.substring(0, trailer).trim();
+            return result;
         } catch (IOException e) {
             throw e;
         } catch (Exception e) {
