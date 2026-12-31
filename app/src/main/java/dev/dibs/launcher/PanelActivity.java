@@ -127,8 +127,9 @@ public class PanelActivity extends Activity {
         }
         int count = 0;
         for (String line : raw.split("\n")) {
-            String[] parts = line.split(" \| ", 4);
+            String[] parts = line.split("[|]", 4);
             if (parts.length < 4) continue;
+            for (int i = 0; i < parts.length; i++) parts[i] = parts[i].trim();
             count++;
             boolean unread = parts[1].equals("new");
             card(parts[3].isEmpty() ? "(بدون عنوان)" : parts[3], parts[2], unread);
