@@ -13,3 +13,6 @@ Actions: status, screenshot, read_screen, tap, long_press, swipe, type, back, ho
 ## Widgets
 Home screen widgets, each from one JSON file: `title`, `text`, `clock` (bool), `background`, `color`, `buttons` (up to 3: `label` + `app` package or `url`).
 Add a file in the app or with `widget_add {name, widget}`, then place "Dibs widget" on the home screen. See `examples-clock.json`.
+
+## Agents panel
+`python3 panel/panel.py` (Termux, next to a running Dibs) serves mail and the local hub room on 127.0.0.1:8770. It writes a ready widget to `~/.dibs-panel/widget.json`.

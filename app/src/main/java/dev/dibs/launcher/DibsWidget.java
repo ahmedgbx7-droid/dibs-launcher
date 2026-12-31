@@ -26,8 +26,8 @@ public class DibsWidget extends AppWidgetProvider {
         JSONObject w;
         try { w = Widgets.read(c, name); }
         catch (Exception e) { w = new JSONObject(); name = "No widget file"; }
-        int bg = color(w.optString("background"), 0xEE111111), fg = color(w.optString("color"), Color.WHITE);
-        v.setInt(R.id.root, "setBackgroundColor", bg);
+        int fg = color(w.optString("color"), Color.WHITE);
+        if (w.has("background")) v.setInt(R.id.root, "setBackgroundColor", color(w.optString("background"), 0xEE111111));
         v.setTextViewText(R.id.title, w.optString("title", name));
         v.setTextViewText(R.id.text, w.optString("text"));
         v.setViewVisibility(R.id.text, w.has("text") ? View.VISIBLE : View.GONE);
