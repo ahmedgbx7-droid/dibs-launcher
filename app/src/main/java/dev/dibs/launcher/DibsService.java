@@ -137,6 +137,15 @@ public class DibsService extends AccessibilityService {
                 startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 break;
             }
+            case "widget_add":
+                Widgets.save(this, q.getString("name"), q.getString("html"));
+                MainActivity.refresh();
+                break;
+            case "widget_remove":
+                ok = Widgets.file(this, q.getString("name")).delete();
+                MainActivity.refresh();
+                break;
+            case "widget_list": res.put("widgets", new JSONArray(Widgets.list(this))); break;
             default: throw new Exception("Unknown action: " + a);
         }
         res.put("ok", ok);
