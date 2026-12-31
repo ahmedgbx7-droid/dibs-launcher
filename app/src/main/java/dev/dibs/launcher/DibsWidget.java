@@ -23,6 +23,8 @@ public class DibsWidget extends AppWidgetProvider {
 
     static void render(Context c, AppWidgetManager m, int id) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
+        v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, id,
+                new Intent(c, PanelActivity.class), PendingIntent.FLAG_UPDATE_CURRENT));
         String name = prefs(c).getString("w" + id, "");
         JSONObject w;
         try { w = Widgets.read(c, name); }

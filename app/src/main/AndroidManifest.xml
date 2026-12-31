@@ -26,5 +26,6 @@
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
     </receiver>
     <receiver android:name=".ToolReceiver" android:exported="false"/>
+    <activity android:name=".PanelActivity" android:exported="false"/>
   </application>
 </manifest>

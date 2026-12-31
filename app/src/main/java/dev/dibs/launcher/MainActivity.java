@@ -43,8 +43,16 @@ public class MainActivity extends Activity {
         EditText token = new EditText(this);
         token.setHint("Dibs token (from ~/.dibs/token)");
         token.setText(DibsClient.prefs(this).getString("token", ""));
+        EditText address = new EditText(this);
+        address.setHint("neutron.me address (e.g. ahmed@neutron.me)");
+        address.setText(DibsClient.prefs(this).getString("acc_address", ""));
+        EditText password = new EditText(this);
+        password.setHint("neutron.me password");
+        password.setText(DibsClient.prefs(this).getString("acc_password", ""));
         layout.addView(url);
         layout.addView(token);
+        layout.addView(address);
+        layout.addView(password);
         new android.app.AlertDialog.Builder(this)
                 .setTitle("Dibs connection")
                 .setView(layout)
@@ -52,6 +60,8 @@ public class MainActivity extends Activity {
                     DibsClient.prefs(this).edit()
                             .putString("url", url.getText().toString().trim())
                             .putString("token", token.getText().toString().trim())
+                            .putString("acc_address", address.getText().toString().trim())
+                            .putString("acc_password", password.getText().toString().trim())
                             .apply();
                     Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
                 })
