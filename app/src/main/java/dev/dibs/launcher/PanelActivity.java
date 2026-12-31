@@ -72,7 +72,7 @@ public class PanelActivity extends Activity {
             e.setMinLines(3);
         }
         android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
-                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, 0);
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.setMargins(0, 4, 0, 4);
         e.setLayoutParams(lp);
         content.addView(e);
@@ -84,7 +84,7 @@ public class PanelActivity extends Activity {
         b.setText(label);
         b.setOnClickListener(l);
         android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
-                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, 0);
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.setMargins(0, 4, 0, 10);
         b.setLayoutParams(lp);
         content.addView(b);
@@ -99,7 +99,7 @@ public class PanelActivity extends Activity {
         t.setPadding(16, 14, 16, 14);
         t.setBackgroundColor(Color.rgb(240, 240, 250));
         android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
-                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, 0);
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.setMargins(0, 4, 0, 4);
         t.setLayoutParams(lp);
         content.addView(t);

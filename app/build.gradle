@@ -2,5 +2,5 @@ plugins { id 'com.android.application' }
 android {
     namespace 'dev.dibs.launcher'
     compileSdk 34
-    defaultConfig { applicationId 'dev.dibs.launcher'; minSdk 28; targetSdk 28; versionCode 9; versionName '0.9' }
+    defaultConfig { applicationId 'dev.dibs.launcher'; minSdk 28; targetSdk 28; versionCode 10; versionName '0.10' }
 }
