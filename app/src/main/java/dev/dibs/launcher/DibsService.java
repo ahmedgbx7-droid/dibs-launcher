@@ -91,7 +91,7 @@ public class DibsService extends AccessibilityService {
                 break;
             case "screenshot": {
                 CaptureService cap = CaptureService.instance;
-                if (cap == null) throw new Exception("Tap 'Allow screenshots' in Dibs Launcher first");
+                if (cap == null) throw new Exception("Tap 'Allow screenshots' in Dibs Control first");
                 int[] s = new int[4];
                 byte[] jpg = cap.shot(q.optInt("max_width", 540), s);
                 res.put("image", Base64.encodeToString(jpg, Base64.NO_WRAP));
@@ -138,12 +138,12 @@ public class DibsService extends AccessibilityService {
                 break;
             }
             case "widget_add":
-                Widgets.save(this, q.getString("name"), q.getString("html"));
-                MainActivity.refresh();
+                Widgets.save(this, q.getString("name"), q.get("widget").toString());
+                DibsWidget.updateAll(this);
                 break;
             case "widget_remove":
                 ok = Widgets.file(this, q.getString("name")).delete();
-                MainActivity.refresh();
+                DibsWidget.updateAll(this);
                 break;
             case "widget_list": res.put("widgets", new JSONArray(Widgets.list(this))); break;
             default: throw new Exception("Unknown action: " + a);
