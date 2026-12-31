@@ -1,4 +1,5 @@
 package dev.dibs.launcher;
+
 import android.app.PendingIntent;
 import android.appwidget.*;
 import android.content.*;
@@ -41,6 +42,12 @@ public class DibsWidget extends AppWidgetProvider {
             if (b == null) continue;
             v.setTextViewText(buttons[i], b.optString("label"));
             v.setTextColor(buttons[i], fg);
+            if (b.has("tool") || b.has("calls")) {
+                Intent ti = new Intent(c, ToolReceiver.class).putExtra("button", b.toString());
+                v.setOnClickPendingIntent(buttons[i], PendingIntent.getBroadcast(c, id * 10 + i, ti,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                continue;
+            }
             Intent go = null;
             if (b.has("app")) go = c.getPackageManager().getLaunchIntentForPackage(b.optString("app"));
             else if (b.optString("url").startsWith("http")) go = new Intent(Intent.ACTION_VIEW, Uri.parse(b.optString("url")));

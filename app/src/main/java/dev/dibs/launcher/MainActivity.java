@@ -5,6 +5,7 @@ import android.content.*;
 import android.media.projection.MediaProjectionManager;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.InputType;
 import android.view.*;
 import android.widget.*;
 
@@ -26,7 +27,36 @@ public class MainActivity extends Activity {
 
         root.addView(button("4. Add widget file (JSON)", v -> startActivityForResult(
                 new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 2)));
+        root.addView(button("5. Dibs connection (MCP URL + token)", v -> showDibsSettings()));
         setContentView(root);
+    }
+
+    private void showDibsSettings() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        layout.setPadding(pad, pad, pad, pad);
+        EditText url = new EditText(this);
+        url.setHint("MCP URL");
+        url.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
+        url.setText(DibsClient.prefs(this).getString("url", "http://127.0.0.1:8080/mcp"));
+        EditText token = new EditText(this);
+        token.setHint("Dibs token (from ~/.dibs/token)");
+        token.setText(DibsClient.prefs(this).getString("token", ""));
+        layout.addView(url);
+        layout.addView(token);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Dibs connection")
+                .setView(layout)
+                .setPositiveButton("Save", (d, w) -> {
+                    DibsClient.prefs(this).edit()
+                            .putString("url", url.getText().toString().trim())
+                            .putString("token", token.getText().toString().trim())
+                            .apply();
+                    Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private Button button(String text, View.OnClickListener l) {
