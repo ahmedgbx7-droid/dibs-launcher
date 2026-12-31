@@ -24,7 +24,7 @@ public class DibsService extends AccessibilityService {
         try {
             server = new ServerSocket();
             server.setReuseAddress(true);
-            server.bind(new InetSocketAddress(InetAddress.getByName("127.0.0.1"), 8765));
+            server.bind(new InetSocketAddress(InetAddress.getByName("127.0.0.1"), 8767));
         } catch (IOException e) {
             android.util.Log.e("Dibs", "server", e);
             return;
